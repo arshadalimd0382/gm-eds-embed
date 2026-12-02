@@ -11,13 +11,16 @@ export default async function decorate(block) {
   const cell = row?.firstElementChild;
   if (!cell) return;
 
+  const text = cell.textContent.trim();
   const link = cell.querySelector('a');
-  const url = link ? link.href : cell.textContent.trim();
+  let url = '';
+  if (link && link.textContent.trim() === text) url = link.href;
+  else if (/^(https?:\/\/|\/)\S+$/.test(text)) url = text;
   const wrapper = document.createElement('div');
   wrapper.className = 'embed-content';
   moveInstrumentation(block, wrapper);
 
-  if (url && (url.startsWith('http') || url.startsWith('/'))) {
+  if (url) {
     // URL mode: fetch the HTML file and inject its content
     try {
       const resp = await fetch(url);
@@ -27,9 +30,9 @@ export default async function decorate(block) {
       wrapper.textContent = `Could not load HTML from: ${url}`;
     }
   } else {
-    // Inline mode: author pastes raw HTML as text in the block cell.
-    // EDS delivers it as escaped entities; textContent gives back the raw HTML string.
-    wrapper.innerHTML = cell.textContent.trim();
+    // Inline mode: raw HTML pasted as text arrives escaped, so textContent restores the markup;
+    // anything else (already-rendered rich content) is used as delivered.
+    wrapper.innerHTML = /<[a-z][\s\S]*>/i.test(text) ? text : cell.innerHTML;
   }
 
   block.replaceChildren(wrapper);

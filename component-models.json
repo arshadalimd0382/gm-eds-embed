@@ -214,5 +214,17 @@
         "valueType": "string"
       }
     ]
+  },
+  {
+    "id": "html-embed",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "content",
+        "label": "HTML Content",
+        "description": "Paste raw HTML from the legacy SharePoint page here.",
+        "valueType": "string"
+      }
+    ]
   }
 ]

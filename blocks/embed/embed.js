@@ -14,7 +14,7 @@ export default async function decorate(block) {
   const link = cell.querySelector('a');
   const url = link ? link.href : cell.textContent.trim();
   const wrapper = document.createElement('div');
-  wrapper.className = 'html-embed-content';
+  wrapper.className = 'embed-content';
   moveInstrumentation(block, wrapper);
 
   if (url && (url.startsWith('http') || url.startsWith('/'))) {

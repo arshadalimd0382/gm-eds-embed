@@ -180,6 +180,19 @@
     ]
   },
   {
+    "id": "embed",
+    "fields": [
+      {
+        "component": "multiline-text",
+        "name": "content",
+        "value": "",
+        "label": "HTML Content",
+        "description": "Paste raw HTML from the legacy SharePoint page here.",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
@@ -211,19 +224,6 @@
         "name": "text",
         "value": "",
         "label": "Text",
-        "valueType": "string"
-      }
-    ]
-  },
-  {
-    "id": "html-embed",
-    "fields": [
-      {
-        "component": "multiline-text",
-        "name": "content",
-        "value": "",
-        "label": "HTML Content",
-        "description": "Paste raw HTML from the legacy SharePoint page here.",
         "valueType": "string"
       }
     ]

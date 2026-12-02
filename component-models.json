@@ -183,7 +183,7 @@
     "id": "embed",
     "fields": [
       {
-        "component": "multiline-text",
+        "component": "textarea",
         "name": "content",
         "value": "",
         "label": "HTML Content",

@@ -21,8 +21,9 @@
       "id": "html-embed",
       "fields": [
         {
-          "component": "richtext",
+          "component": "multiline-text",
           "name": "content",
+          "value": "",
           "label": "HTML Content",
           "description": "Paste raw HTML from the legacy SharePoint page here.",
           "valueType": "string"

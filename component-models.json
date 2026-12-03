@@ -186,8 +186,14 @@
         "component": "textarea",
         "name": "content",
         "value": "",
-        "label": "HTML Content",
-        "description": "Paste raw HTML from the legacy SharePoint page here.",
+        "label": "HTML Code",
+        "valueType": "string"
+      },
+      {
+        "component": "textarea",
+        "name": "css",
+        "value": "",
+        "label": "CSS Code",
         "valueType": "string"
       }
     ]
